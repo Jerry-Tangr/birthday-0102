@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b20">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="写给特别的你的生日日历与惊喜。">
+  <title>1月2日 · 生日快乐</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon-192.png">
+  <link rel="preload" as="image" href="./assets/birthday-bg.webp">
+  <link rel="preload" as="image" href="./assets/birthday-reveal.webp">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="site" id="homeScreen">
+    <div class="background-wash" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="ambient-light ambient-light--one" aria-hidden="true"></div>
+    <div class="ambient-light ambient-light--two" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="date-mark" href="#home" aria-label="返回日历顶部">
+        <span class="date-mark__star" aria-hidden="true">✦</span>
+        <span class="date-mark__text">JAN · 02</span>
+      </a>
+
+      <button class="surprise-button" id="openSurprise" type="button">
+        <span class="surprise-button__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.8c.45 4.8 2.4 6.75 7.2 7.2-4.8.45-6.75 2.4-7.2 7.2-.45-4.8-2.4-6.75-7.2-7.2 4.8-.45 6.75-2.4 7.2-7.2Z"/>
+            <path d="M19.2 15.2c.18 1.9.95 2.67 2.85 2.85-1.9.18-2.67.95-2.85 2.85-.18-1.9-.95-2.67-2.85-2.85 1.9-.18 2.67-.95 2.85-2.85Z"/>
+          </svg>
+        </span>
+        <span>点开小惊喜</span>
+        <span class="surprise-button__arrow" aria-hidden="true">↗</span>
+      </button>
+    </header>
+
+    <main class="hero" id="home">
+      <section class="intro" aria-labelledby="birthdayTitle">
+        <p class="eyebrow">
+          <span class="eyebrow__line"></span>
+          <span>HER BIRTHDAY</span>
+          <span class="eyebrow__line"></span>
+        </p>
+
+        <h1 class="birthday-title" id="birthdayTitle" aria-label="Happy Birthday">
+          <span>Happy</span>
+          <span>Birthday</span>
+        </h1>
+
+        <p class="recipient">给 <strong id="recipientName">特别的你</strong></p>
+
+        <div class="countdown" aria-label="生日倒计时">
+          <div class="countdown__main">
+            <span class="countdown__label" id="countdownLabel">距离生日还有</span>
+            <div class="countdown__number">
+              <strong id="countdownDays">00</strong>
+              <span>天</span>
+            </div>
+          </div>
+          <div class="countdown__meta">
+            <span class="countdown__meta-label">下一次生日</span>
+            <time id="targetDate" datetime="2027-01-02">2027.01.02</time>
+            <span class="countdown__status" id="countdownStatus">正在期待</span>
+          </div>
+        </div>
+
+        <p class="wish-line" id="mainWish">有些日子，因为是你，才值得期待。</p>
+      </section>
+
+      <section class="calendar-section" aria-label="生日月历">
+        <article class="calendar-card" id="calendarCard" tabindex="0" aria-describedby="calendarHint">
+          <div class="calendar-card__glow" aria-hidden="true"></div>
+
+          <header class="calendar-header">
+            <button class="month-button" id="previousMonth" type="button" aria-label="翻到上一个月">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m14.5 6-6 6 6 6"/>
+              </svg>
+            </button>
+
+            <div class="month-heading" aria-live="polite">
+              <p id="monthEnglish">DECEMBER · 2026</p>
+              <h2 id="monthName">十二月</h2>
+            </div>
+
+            <button class="month-button" id="nextMonth" type="button" aria-label="翻到下一个月">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m9.5 6 6 6-6 6"/>
+              </svg>
+            </button>
+          </header>
+
+          <div class="calendar-flip" id="calendarFlip">
+            <div class="weekdays" aria-hidden="true">
+              <span>日</span>
+              <span>一</span>
+              <span>二</span>
+              <span>三</span>
+              <span>四</span>
+              <span>五</span>
+              <span>六</span>
+            </div>
+            <div class="calendar-grid" id="calendarGrid" role="grid" aria-label="日期"></div>
+          </div>
+
+          <footer class="calendar-footer">
+            <div class="calendar-dots" aria-hidden="true">
+              <span class="is-active" data-dot="0"></span>
+              <span data-dot="1"></span>
+            </div>
+            <p id="calendarHint">
+              <span class="calendar-hint__desktop">点击箭头或按键盘方向键翻月</span>
+              <span class="calendar-hint__mobile">左右滑动翻月</span>
+            </p>
+          </footer>
+        </article>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <span>MADE WITH LOVE</span>
+      <span class="page-footer__dot"></span>
+      <span>FOR YOUR SPECIAL DAY</span>
+    </footer>
+  </div>
+
+  <section class="cinema" id="cinema" aria-hidden="true" role="dialog" aria-modal="true" aria-label="生日惊喜" inert>
+    <canvas class="sand-canvas" id="sandCanvas" aria-hidden="true"></canvas>
+    <div class="cinema-vignette" aria-hidden="true"></div>
+    <div class="cinema-grain" aria-hidden="true"></div>
+
+    <button class="cinema-close" id="closeCinema" type="button" aria-label="关闭惊喜">
+      <span></span>
+      <span></span>
+    </button>
+
+    <div class="cinema-progress" aria-hidden="true">
+      <span id="cinemaProgressBar"></span>
+    </div>
+
+    <div class="cinema-status sr-only" id="cinemaStatus" aria-live="polite"></div>
+
+    <div class="cinema-scene scene-question" id="sceneQuestion">
+      <p class="scene-question__ghost" aria-hidden="true">✦</p>
+      <h2 class="scene-question__text" id="questionText">是谁要过生日了呢？</h2>
+      <p class="scene-question__note" aria-hidden="true">A LITTLE SECRET IS ON ITS WAY</p>
+    </div>
+
+    <div class="cinema-scene scene-guess" id="sceneGuess">
+      <div class="scene-guess__halo" aria-hidden="true"></div>
+      <p class="word word--giggle" id="giggleText">嘻嘻</p>
+      <p class="word word--guess" id="guessText">你猜</p>
+    </div>
+
+    <div class="cinema-scene scene-reveal" id="sceneReveal">
+      <div class="reveal-rays" aria-hidden="true"></div>
+      <div class="reveal-photo-wrap">
+        <span class="photo-tape photo-tape--left" aria-hidden="true"></span>
+        <span class="photo-tape photo-tape--right" aria-hidden="true"></span>
+        <img class="reveal-photo" id="revealPhoto" src="./assets/birthday-reveal.webp" alt="写给寿星的生日快乐拼贴照片">
+        <span class="photo-sheen" aria-hidden="true"></span>
+      </div>
+      <div class="reveal-caption" id="revealCaption">今天的主角，当然是你。</div>
+      <div class="reveal-actions" id="revealActions">
+        <button class="soft-button soft-button--replay" id="replayCinema" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5.5 8.5A7.5 7.5 0 1 1 4.7 14"/>
+            <path d="M5.5 4v4.5H10"/>
+          </svg>
+          再看一次
+        </button>
+        <button class="soft-button" id="backToCalendar" type="button">收下祝福，返回日历</button>
+      </div>
+    </div>
+
+    <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+  </section>
+
+  <noscript>
+    <div class="noscript-note">请启用 JavaScript 来查看动态生日日历与惊喜。</div>
+  </noscript>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
